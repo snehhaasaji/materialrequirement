@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Production Schedule | MRP System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dashboard-container">
+<header>
+<h1>Master Production Schedule</h1>
+<div class="header-links">
+<a href="/dashboard" class="back-link">Back to Dashboard</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+</header>
+
+    <section class="module-section">
+        <div class="form-container">
+            <h3>Add New MPS Entry</h3>
+            <form action="/mps/add" method="post" class="crud-form">
+                <select name="product_id" required>
+                    <option value="">Select Product</option>
+                    <% data.products.forEach(product => { %>
+                        <option value="<%= product.id %>"><%= product.name %></option>
+                    <% }); %>
+                </select>
+                <input type="number" name="quantity" placeholder="Quantity to Produce" required>
+                <input type="date" name="due_date" required>
+                <button type="submit" class="btn btn-primary">Add MPS Entry</button>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.mps.forEach(mps => { %>
+                        <tr>
+                            <td><%= mps.id %></td>
+                            <td><%= mps.product_name %></td>
+                            <td><%= mps.quantity %></td>
+                            <td><%= new Date(mps.due_date).toLocaleDateString() %></td>
+                            <td class="actions">
+                                <form action="/mps/delete/<%= mps.id %>" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

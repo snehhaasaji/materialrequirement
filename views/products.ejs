@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | MRP System</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header>
+            <h1>Products</h1>
+            <div class="header-links">
+                <a href="/dashboard" class="back-link">Back to Dashboard</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </header>
+
+        <section class="module-section">
+            <div class="form-container">
+                <h3>Add New Product</h3>
+                <form action="/products/add" method="post" class="crud-form">
+                    <input type="text" name="product_name" placeholder="Product Name" required>
+                    <textarea name="product_description" placeholder="Description"></textarea>
+                    <input type="number" name="in_stock" placeholder="Stock" min="0" required>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </form>
+            </div>
+            <div class="table-responsive">
+                <table style="width:100%; table-layout:fixed;">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;">ID</th>
+                            <th style="width:25%;">Name</th>
+                            <th style="width:40%;">Description</th>
+                            <th style="width:25%;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product=> { %>
+                            <tr>
+                                <td>
+                                    <%= product.product_id %>
+                                </td>
+                                <td>
+                                    <%= product.product_name %>
+                                </td>
+                                <td style="word-break:break-word;">
+                                    <%= product.product_description ? product.product_description : "No description" %>
+                                </td>
+                                <td class="actions">
+                                    <form action="/products/update/<%= product.product_id %>" method="post"
+                                        style="display:inline;">
+                                        <input type="text" name="product_name" value="<%= product.product_name %>"
+                                            required>
+                                        <input type="text" name="product_description"
+                                            value="<%= product.product_description %>">
+                                        <input type="number" name="in_stock" value="<%= product.in_stock %>" min="0"
+                                            required>
+                                        <button type="submit" class="btn btn-success">Update</button>
+                                    </form>
+                                    <form action="/products/delete/<%= product.product_id %>" method="post"
+                                        style="display:inline;">
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+</body>
+
+</html>

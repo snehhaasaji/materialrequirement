@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRP Results | MRP System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dashboard-container">
+<header>
+<h1>MRP Calculation & Results</h1>
+<div class="header-links">
+<a href="/dashboard" class="back-link">Back to Dashboard</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+</header>
+
+    <section class="module-section">
+        <form action="/mrp/run" method="post" class="mrp-form">
+            <button type="submit" class="btn btn-primary">Run MRP</button>
+        </form>
+        <h3>MRP Results (Planned Orders)</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MPS ID</th>
+                        <th>Material Name</th>
+                        <th>Net Requirements</th>
+                        <th>Planned Order Release Date</th>
+                        <th>MPS Due Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (mrpResults.length > 0) { %>
+                        <% mrpResults.forEach(result => { %>
+                            <tr>
+                                <td><%= result.mps_id %></td>
+                                <td><%= result.material_name %></td>
+                                <td><%= result.net_requirements %></td>
+                                <td><%= new Date(result.planned_order_release).toLocaleDateString() %></td>
+                                <td><%= new Date(result.mps_due_date).toLocaleDateString() %></td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="5">No MRP results available. Run a calculation.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>

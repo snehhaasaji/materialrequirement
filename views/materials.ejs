@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials | MRP System</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="dashboard-container">
+<header>
+<h1>Materials</h1>
+<div class="header-links">
+<a href="/dashboard" class="back-link">Back to Dashboard</a>
+<a href="/logout" class="logout-btn">Logout</a>
+</div>
+</header>
+
+    <section class="module-section">
+        <div class="form-container">
+            <h3>Add New Material</h3>
+                      <form action="/materials/add" method="post" class="crud-form">
+                <input type="text" name="material_name" placeholder="Material Name" required>
+                <input type="text" name="material_description" placeholder="Description/Unit">
+                <input type="number" name="in_stock" placeholder="Current Quantity" required>
+                <input type="number" name="lead_time" placeholder="Lead Time (days)" required>
+                <button type="submit" class="btn btn-primary">Add Material</button>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Quantity</th>
+                        <th>Unit</th>
+                        <th>Lead Time (days)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                               <tbody>
+                    <% materials.forEach(material => { %>
+                        <tr>
+                            <td><%= material.material_id %></td>
+                            <td><%= material.material_name %></td>
+                            <td><%= material.in_stock %></td>
+                            <td>
+                                <%= material.material_description ? material.material_description : "No unit/description" %>
+                            </td>
+                            <td><%= material.lead_time %></td>
+                            <td class="actions">
+                                <form action="/materials/update/<%= material.material_id %>" method="post" style="display:inline;">
+                                    <input type="number" name="in_stock" value="<%= material.in_stock %>" required>
+                                    <button type="submit" class="btn btn-success">Update</button>
+                                </form>
+                                <form action="/materials/delete/<%= material.material_id %>" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
